@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>سوبر ماركت أولاد مدني — فودافون كاش</title>
+<style>
+:root{
+  --primary:#c62828;--primary2:#e53935;--success:#00897b;--gold:#f5b400;
+  --bg:#f3f5f7;--card:#fff;--text:#202124;--muted:#70757a;--line:#e5e7eb;
+  --danger:#b91c1c;--shadow:0 8px 24px rgba(0,0,0,.07);--radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding-bottom:90px}
+.topbar{background:linear-gradient(135deg,var(--primary),#8e1717);color:#fff;padding:18px 16px 20px;border-radius:0 0 26px 26px;box-shadow:var(--shadow)}
+.topline{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;background:#fff;border-radius:14px;padding:5px;flex:none}
+.title{font-size:20px;font-weight:800}.subtitle{font-size:12px;opacity:.86;margin-top:4px}
+.date{margin-top:14px;font-size:12px;opacity:.9}
+.content{padding:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px}
+.stat{min-height:104px}.stat .label{font-size:12px;color:var(--muted)}.stat .value{font-size:22px;font-weight:800;margin-top:10px}
+.section-title{font-size:17px;font-weight:800;margin:22px 2px 10px}
+.wallet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wallet-card{position:relative;overflow:hidden}.wallet-name{font-weight:800}.wallet-number{font-size:12px;color:var(--muted);margin-top:5px}
+.balance{font-size:23px;font-weight:900;margin:15px 0 8px}.mini{font-size:11px;color:var(--muted)}
+.progress{height:8px;background:#eceff1;border-radius:99px;overflow:hidden;margin-top:8px}.progress>i{display:block;height:100%;background:var(--success);border-radius:inherit}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.btn{border:0;border-radius:14px;padding:13px 12px;font-weight:800}
+.btn.primary{background:var(--primary);color:#fff}.btn.success{background:var(--success);color:#fff}.btn.light{background:#f7f7f8;color:#333;border:1px solid var(--line)}
+.btn.danger{background:#fff0f0;color:var(--danger);border:1px solid #ffd5d5}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:3px}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 15px;font-weight:700}.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.view{display:none}.view.active{display:block}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#555}.field input,.field select{width:100%;border:1px solid #d7dbe0;border-radius:13px;padding:13px;background:#fff;outline:none}.field input:focus,.field select:focus{border-color:var(--primary)}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.quick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-size:12px}
+.receipt-preview{background:#fff8e1;border:1px dashed #e0b100;border-radius:15px;padding:13px;margin-top:12px}
+.summary-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}.summary-row.total{font-size:17px;font-weight:900;border-top:1px solid #eadcaa;margin-top:5px;padding-top:10px}
+.log-tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:9px;margin-bottom:10px}
+.tx{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.tx:last-child{border-bottom:0}.tx-main{min-width:0}.tx-title{font-weight:800;font-size:13px}.tx-sub{font-size:11px;color:var(--muted);margin-top:5px}.tx-amount{font-weight:900;white-space:nowrap}.in{color:var(--success)}.out{color:var(--primary)}
+.empty{text-align:center;color:var(--muted);padding:35px 10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}.modal.show{display:flex}
+.modal-box{background:#fff;width:min(620px,100%);border-radius:24px 24px 0 0;padding:20px;max-height:90vh;overflow:auto}.modal-title{font-size:18px;font-weight:900;margin-bottom:12px}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.receipt{background:#fff;padding:18px;border-radius:14px;text-align:center}.receipt h2{margin:5px 0}.receipt .amount{font-size:34px;font-weight:900;color:var(--primary);margin:15px 0}.receipt hr{border:0;border-top:1px dashed #ddd;margin:14px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:10}.bottom-inner{max-width:700px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}.nav{border:0;background:transparent;padding:10px 4px 8px;color:#777;font-size:11px;font-weight:700}.nav b{display:block;font-size:19px;margin-bottom:2px}.nav.active{color:var(--primary)}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);background:#222;color:#fff;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;font-size:12px}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:800px){.grid,.wallet-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.content{padding:11px}.form-grid,.log-tools{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.grid{gap:8px}.wallet-grid{gap:8px}.card{padding:12px}.stat .value{font-size:18px}}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<div class="app">
+<header class="topbar">
+  <div class="topline">
+    <div class="logo">
+      <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" rx="22" fill="#c62828"/>
+        <path d="M20 58h60v22H20z" fill="#fff" opacity=".95"/>
+        <path d="M27 58V38h46v20" fill="none" stroke="#fff" stroke-width="7"/>
+        <circle cx="50" cy="29" r="10" fill="#f5b400"/>
+      </svg>
+    </div>
+    <div><div class="title">سوبر ماركت أولاد مدني</div><div class="subtitle">نظام إدارة محافظ فودافون كاش</div></div>
+  </div>
+  <div id="today" class="date"></div>
+</header>
+
+<main class="content">
+  <div class="tabs">
+    <button class="tab active" data-view="home">الرئيسية</button>
+    <button class="tab" data-view="new">عملية جديدة</button>
+    <button class="tab" data-view="log">السجل</button>
+    <button class="tab" data-view="manage">المحافظ</button>
+  </div>
+
+  <section id="home" class="view active">
+    <div class="grid">
+      <div class="card stat"><div class="label">إجمالي الأرصدة</div><div class="value" id="totalBalance">0 ج</div></div>
+      <div class="card stat"><div class="label">عدد المحافظ</div><div class="value" id="walletCount">0</div></div>
+      <div class="card stat"><div class="label">عمليات اليوم</div><div class="value" id="todayCount">0</div></div>
+      <div class="card stat"><div class="label">حركة اليوم</div><div class="value" id="todayVolume">0 ج</div></div>
+    </div>
+    <div class="section-title">المحافظ</div>
+    <div id="walletCards" class="wallet-grid"></div>
+    <div class="section-title">إجراءات سريعة</div>
+    <div class="actions">
+      <button class="btn primary" onclick="openNew('تحويل')">↗ تحويل</button>
+      <button class="btn success" onclick="openNew('استلام')">↙ استلام</button>
+      <button class="btn light" onclick="openNew('بين المحافظ')">⇄ بين المحافظ</button>
+    </div>
+    <div class="section-title">آخر العمليات</div>
+    <div class="card" id="homeLog"></div>
+  </section>
+
+  <section id="new" class="view">
+    <div class="section-title">تسجيل عملية جديدة</div>
+    <div class="card">
+      <div class="form-grid">
+        <div class="field"><label>نوع العملية</label><select id="type" onchange="typeChanged()"><option>تحويل</option><option>استلام</option><option>بين المحافظ</option></select></div>
+        <div class="field"><label>المحفظة</label><select id="wallet"></select></div>
+        <div class="field" id="targetWrap"><label id="targetLabel">رقم العميل / الجهة</label><input id="target" placeholder="01xxxxxxxxx"></div>
+        <div class="field" id="toWalletWrap" style="display:none"><label>المحفظة المستلمة</label><select id="toWallet"></select></div>
+        <div class="field"><label>المبلغ</label><input id="amount" inputmode="decimal" type="number" min="0" step="1" placeholder="0"></div>
+        <div class="field"><label>ملاحظة</label><input id="note" placeholder="اختياري"></div>
+      </div>
+      <div class="quick">
+        <button onclick="setAmount(50)">50</button><button onclick="setAmount(100)">100</button><button onclick="setAmount(200)">200</button><button onclick="setAmount(500)">500</button><button onclick="setAmount(1000)">1000</button><button onclick="setAmount(2000)">2000</button>
+      </div>
+      <div class="receipt-preview">
+        <div class="summary-row"><span>المبلغ</span><b id="sumAmount">0 ج</b></div>
+        <div class="summary-row"><span>الرسوم</span><b id="sumFee">0 ج</b></div>
+        <div class="summary-row total"><span>الإجمالي</span><b id="sumTotal">0 ج</b></div>
+      </div>
+      <div class="actions" style="margin-top:12px"><button class="btn primary" onclick="confirmTransaction()">تنفيذ العملية</button><button class="btn light" onclick="clearForm()">مسح</button></div>
+    </div>
+  </section>
+
+  <section id="log" class="view">
+    <div class="section-title">سجل العمليات</div>
+    <div class="card">
+      <div class="log-tools">
+        <input id="search" placeholder="بحث برقم أو اسم أو ملاحظة" oninput="renderLog()">
+        <select id="filterType" onchange="renderLog()"><option value="">كل العمليات</option><option>تحويل</option><option>استلام</option><option>بين المحافظ</option></select>
+        <select id="filterWallet" onchange="renderLog()"><option value="">كل المحافظ</option></select>
+      </div>
+      <div id="logList"></div>
+    </div>
+  </section>
+
+  <section id="manage" class="view">
+    <div class="section-title">إدارة المحافظ</div>
+    <div class="card">
+      <div class="actions"><button class="btn primary" onclick="addWallet()">+ إضافة محفظة</button><button class="btn light" onclick="resetMonthly()">تصفير الاستخدام الشهري</button><button class="btn light" onclick="backup()">نسخة احتياطية</button></div>
+    </div>
+    <div id="manageList" style="margin-top:12px"></div>
+  </section>
+</main>
+</div>
+
+<nav class="bottom"><div class="bottom-inner">
+  <button class="nav active" data-view="home"><b>⌂</b>الرئيسية</button>
+  <button class="nav" data-view="new"><b>＋</b>عملية</button>
+  <button class="nav" data-view="log"><b>☷</b>السجل</button>
+  <button class="nav" data-view="manage"><b>⚙</b>المحافظ</button>
+</div></nav>
+
+<div id="confirmModal" class="modal"><div class="modal-box">
+  <div class="modal-title">تأكيد العملية</div>
+  <div id="confirmBody"></div>
+  <div class="modal-actions"><button class="btn primary" onclick="executeTransaction()">تأكيد وتنفيذ</button><button class="btn light" onclick="closeModal('confirmModal')">إلغاء</button></div>
+</div></div>
+
+<div id="receiptModal" class="modal"><div class="modal-box">
+  <div class="modal-title">تمت العملية بنجاح ✓</div>
+  <div id="receipt"></div>
+  <div class="modal-actions"><button class="btn success" onclick="shareReceipt()">مشاركة</button><button class="btn primary" onclick="printReceipt()">طباعة</button><button class="btn light" onclick="closeModal('receiptModal')">إغلاق</button></div>
+</div></div>
+
+<script>
+const DEFAULT_WALLETS = [
+ {id:'w1',name:'محفظة 1',number:'',balance:0,monthlyTarget:200000,monthlyUsed:0},
+ {id:'w2',name:'محفظة 2',number:'',balance:0,monthlyTarget:200000,monthlyUsed:0},
+ {id:'w3',name:'محفظة 3',number:'',balance:0,monthlyTarget:200000,monthlyUsed:0},
+ {id:'w4',name:'محفظة 4',number:'',balance:0,monthlyTarget:200000,monthlyUsed:0}
+];
+
+let state = {wallets:[],txs:[]};
+let pending = null, lastTx = null;
+
+const $ = id => document.getElementById(id);
+const money = n => new Intl.NumberFormat('ar-EG').format(Number(n)||0) + ' ج';
+const esc = s => String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const uid = () => 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function dateText(d=new Date()){return new Intl.DateTimeFormat('ar-EG',{dateStyle:'full'}).format(d)}
+function dateTime(d){return new Intl.DateTimeFormat('ar-EG',{dateStyle:'short',timeStyle:'short'}).format(new Date(d))}
+function isToday(d){const x=new Date(d),n=new Date();return x.toDateString()===n.toDateString()}
+
+function showView(view){
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===view));
+ document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
+ if(view==='log') renderLog();
+ if(view==='manage') renderManage();
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+
+function defaultState(){return {wallets:JSON.parse(JSON.stringify(DEFAULT_WALLETS)),txs:[]}}
+
+function localLoad(){
+ try{
+   const x=JSON.parse(localStorage.getItem('awlad_madany_vcash_v10')||'null');
+   if(x?.wallets) state=x;
+   else state=defaultState();
+ }catch(e){state=defaultState()}
+}
+
+function persistLocal(){localStorage.setItem('awlad_madany_vcash_v10',JSON.stringify(state))}
+
+function syncCloud(){
+ if(!(window.google&&google.script&&google.script.run)) return;
+ google.script.run.withSuccessHandler(data=>{
+   if(data?.wallets?.length){state=data;persistLocal();renderAll();toast('تم تحميل البيانات من Google Sheets')}
+ }).withFailureHandler(()=>toast('تعذر تحميل البيانات السحابية، تم استخدام النسخة المحلية')).getData();
+}
+
+function saveCloud(){
+ persistLocal();
+ if(!(window.google&&google.script&&google.script.run)){toast('تم الحفظ على الجهاز');return}
+ google.script.run.withSuccessHandler(()=>toast('تم الحفظ في Google Sheets')).withFailureHandler(()=>toast('تم الحفظ محليًا، تعذر المزامنة')).saveData(state);
+}
+
+function renderAll(){
+ $('today').textContent=dateText();
+ const total=state.wallets.reduce((s,w)=>s+Number(w.balance||0),0);
+ const todays=state.txs.filter(t=>isToday(t.createdAt));
+ $('totalBalance').textContent=money(total);
+ $('walletCount').textContent=state.wallets.length;
+ $('todayCount').textContent=todays.length;
+ $('todayVolume').textContent=money(todays.reduce((s,t)=>s+Number(t.amount||0),0));
+ renderWalletSelectors();renderWalletCards();renderHomeLog();renderLog();renderManage();updateSummary();
+}
+
+function renderWalletSelectors(){
+ const old=$('wallet').value, oldTo=$('toWallet').value;
+ $('wallet').innerHTML=state.wallets.map(w=>`<option value="${esc(w.id)}">${esc(w.name)}${w.number?' — '+esc(w.number):''}</option>`).join('');
+ $('toWallet').innerHTML=state.wallets.map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
+ $('filterWallet').innerHTML='<option value="">كل المحافظ</option>'+state.wallets.map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
+ if(state.wallets.some(w=>w.id===old))$('wallet').value=old;
+ if(state.wallets.some(w=>w.id===oldTo))$('toWallet').value=oldTo;
+ typeChanged();
+}
+
+function renderWalletCards(){
+ $('walletCards').innerHTML=state.wallets.map(w=>{
+   const pct=Math.min(100, w.monthlyTarget?Math.round(w.monthlyUsed/w.monthlyTarget*100):0);
+   return `<div class="card wallet-card"><div class="wallet-name">${esc(w.name)}</div><div class="wallet-number">${esc(w.number||'لم يُحدد رقم')}</div><div class="balance">${money(w.balance)}</div><div class="mini">الاستخدام الشهري: ${money(w.monthlyUsed)} / ${money(w.monthlyTarget)}</div><div class="progress"><i style="width:${pct}%"></i></div></div>`
+ }).join('')||'<div class="card empty">لا توجد محافظ</div>';
+}
+
+function txHtml(t){
+ const incoming=t.type==='استلام', internal=t.type==='بين المحافظ';
+ const cls=incoming?'in':'out', sign=incoming?'+':'-';
+ const target=internal?`إلى ${esc(t.toWalletName||'')}`:esc(t.target||'بدون هدف');
+ return `<div class="tx"><div class="tx-main"><div class="tx-title">${esc(t.type)} — ${esc(t.walletName||'')}</div><div class="tx-sub">${target} · ${dateTime(t.createdAt)}${t.note?' · '+esc(t.note):''}</div></div><div class="tx-amount ${cls}">${internal?'⇄':sign+' '+money(t.amount)}</div></div>`;
+}
+
+function renderHomeLog(){
+ const list=state.txs.slice(0,5);$('homeLog').innerHTML=list.length?list.map(txHtml).join(''):'<div class="empty">لا توجد عمليات حتى الآن</div>';
+}
+
+function renderLog(){
+ const q=($('search')?.value||'').trim().toLowerCase(), type=$('filterType')?.value||'', wid=$('filterWallet')?.value||'';
+ const arr=state.txs.filter(t=>{
+   const hay=[t.type,t.walletName,t.walletNumber,t.target,t.note,t.toWalletName].join(' ').toLowerCase();
+   return (!q||hay.includes(q))&&(!type||t.type===type)&&(!wid||t.fromWalletId===wid||t.toWalletId===wid);
+ });
+ $('logList').innerHTML=arr.length?arr.map(txHtml).join(''):'<div class="empty">لا توجد نتائج</div>';
+}
+
+function renderManage(){
+ $('manageList').innerHTML=state.wallets.map(w=>`<div class="card" style="margin-bottom:10px">
+ <div class="form-grid">
+  <div class="field"><label>اسم المحفظة</label><input id="name_${w.id}" value="${esc(w.name)}"></div>
+  <div class="field"><label>رقم المحفظة</label><input id="num_${w.id}" inputmode="tel" value="${esc(w.number)}"></div>
+  <div class="field"><label>الرصيد</label><input id="bal_${w.id}" type="number" value="${Number(w.balance)||0}"></div>
+  <div class="field"><label>الهدف الشهري</label><input id="target_${w.id}" type="number" value="${Number(w.monthlyTarget)||0}"></div>
+ </div>
+ <div class="actions" style="margin-top:10px"><button class="btn success" onclick="saveWallet('${w.id}')">حفظ</button><button class="btn danger" onclick="deleteWallet('${w.id}')">حذف</button></div>
+ </div>`).join('');
+}
+
+function addWallet(){
+ const id='w_'+Date.now();
+ state.wallets.push({id,name:'محفظة جديدة',number:'',balance:0,monthlyTarget:200000,monthlyUsed:0});
+ saveCloud();renderAll();showView('manage');
+}
+
+function saveWallet(id){
+ const w=state.wallets.find(x=>x.id===id);if(!w)return;
+ w.name=$('name_'+id).value.trim()||'محفظة';
+ w.number=$('num_'+id).value.trim();
+ w.balance=Number($('bal_'+id).value)||0;
+ w.monthlyTarget=Number($('target_'+id).value)||0;
+ saveCloud();renderAll();
+}
+
+function deleteWallet(id){
+ if(state.wallets.length<=1){toast('يجب الاحتفاظ بمحفظة واحدة على الأقل');return}
+ if(state.txs.some(t=>t.fromWalletId===id||t.toWalletId===id)){toast('لا يمكن حذف محفظة لها عمليات مسجلة');return}
+ if(!confirm('حذف هذه المحفظة؟'))return;
+ state.wallets=state.wallets.filter(w=>w.id!==id);saveCloud();renderAll();
+}
+
+function resetMonthly(){
+ if(!confirm('تصفير الاستخدام الشهري لكل المحافظ؟'))return;
+ state.wallets.forEach(w=>w.monthlyUsed=0);saveCloud();renderAll();
+}
+
+function openNew(type){showView('new');$('type').value=type;typeChanged();$('amount').focus()}
+function typeChanged(){
+ const type=$('type').value;
+ $('toWalletWrap').style.display=type==='بين المحافظ'?'block':'none';
+ $('targetWrap').style.display=type==='بين المحافظ'?'none':'block';
+ $('targetLabel').textContent=type==='استلام'?'رقم المرسل / الجهة':'رقم العميل / الجهة';
+ updateSummary();
+}
+function setAmount(n){$('amount').value=n;updateSummary()}
+$('amount').addEventListener('input',updateSummary);
+function calcFee(amount,type){return type==='بين المحافظ'||amount<=0?0:Math.ceil(amount/500)*5}
+function updateSummary(){
+ const amount=Number($('amount')?.value)||0,type=$('type')?.value||'تحويل',fee=calcFee(amount,type);
+ $('sumAmount').textContent=money(amount);$('sumFee').textContent=money(fee);$('sumTotal').textContent=money(amount+fee);
+}
+function clearForm(){$('target').value='';$('amount').value='';$('note').value='';updateSummary()}
+
+function confirmTransaction(){
+ const type=$('type').value, wid=$('wallet').value, amount=Number($('amount').value)||0, target=$('target').value.trim(), toid=$('toWallet').value;
+ if(!wid||amount<=0){toast('أدخل المحفظة والمبلغ بشكل صحيح');return}
+ if(type!=='بين المحافظ'&&!target){toast('أدخل رقم العميل أو الجهة');return}
+ if(type==='بين المحافظ'&&wid===toid){toast('اختر محفظة مختلفة للتحويل الداخلي');return}
+ const w=state.wallets.find(x=>x.id===wid), to=state.wallets.find(x=>x.id===toid);
+ if((type==='تحويل'||type==='بين المحافظ')&&amount>Number(w.balance||0)){toast('الرصيد غير كافٍ في المحفظة المختارة');return}
+ const fee=calcFee(amount,type);
+ pending={type,wid,toid,amount,target,note:$('note').value.trim(),fee};
+ $('confirmBody').innerHTML=`<div class="receipt"><div>${esc(type)}</div><div class="amount">${money(amount)}</div><div class="summary-row"><span>المحفظة</span><b>${esc(w.name)}</b></div>${type==='بين المحافظ'?`<div class="summary-row"><span>إلى</span><b>${esc(to.name)}</b></div>`:`<div class="summary-row"><span>الهدف</span><b>${esc(target)}</b></div>`}<div class="summary-row"><span>الرسوم</span><b>${money(fee)}</b></div><div class="summary-row total"><span>الإجمالي</span><b>${money(amount+fee)}</b></div></div>`;
+ $('confirmModal').classList.add('show');
+}
+
+function executeTransaction(){
+ if(!pending)return;
+ const p=pending,w=state.wallets.find(x=>x.id===p.wid),to=state.wallets.find(x=>x.id===p.toid);
+ if(!w){toast('المحفظة غير موجودة');return}
+ if((p.type==='تحويل'||p.type==='بين المحافظ')&&p.amount>w.balance){closeModal('confirmModal');toast('الرصيد لم يعد كافيًا');return}
+ if(p.type==='تحويل'){w.balance-=p.amount}
+ if(p.type==='استلام'){w.balance+=p.amount}
+ if(p.type==='بين المحافظ'){w.balance-=p.amount;to.balance+=p.amount}
+ w.monthlyUsed=(Number(w.monthlyUsed)||0)+p.amount;
+ const tx={id:uid(),createdAt:new Date().toISOString(),type:p.type,fromWalletId:w.id,walletName:w.name,walletNumber:w.number,toWalletId:p.type==='بين المحافظ'?to.id:'',toWalletName:p.type==='بين المحافظ'?to.name:'',toWalletNumber:p.type==='بين المحافظ'?to.number:'',target:p.target,amount:p.amount,fee:p.fee,total:p.amount+p.fee,note:p.note};
+ state.txs.unshift(tx);lastTx=tx;pending=null;saveCloud();renderAll();closeModal('confirmModal');showReceipt(tx);
+}
+
+function showReceipt(t){
+ $('receiptModal').classList.add('show');
+ $('receipt').innerHTML=`<div class="receipt"><div style="font-weight:900">سوبر ماركت أولاد مدني</div><div style="font-size:12px;color:#777">إيصال عملية فودافون كاش</div><hr><div>${esc(t.type)}</div><div class="amount">${money(t.amount)}</div><div class="summary-row"><span>المحفظة</span><b>${esc(t.walletName)}</b></div>${t.type==='بين المحافظ'?`<div class="summary-row"><span>إلى</span><b>${esc(t.toWalletName)}</b></div>`:`<div class="summary-row"><span>الهدف</span><b>${esc(t.target)}</b></div>`}<div class="summary-row"><span>الرسوم</span><b>${money(t.fee)}</b></div><div class="summary-row total"><span>الإجمالي</span><b>${money(t.total)}</b></div><hr><div style="font-size:11px;color:#777">${dateTime(t.createdAt)}</div></div>`;
+}
+function closeModal(id){$(id).classList.remove('show')}
+function shareReceipt(){
+ if(!lastTx)return;
+ const text=`سوبر ماركت أولاد مدني\\n${lastTx.type}\\nالمبلغ: ${money(lastTx.amount)}\\nالمحفظة: ${lastTx.walletName}\\n${lastTx.target?'الهدف: '+lastTx.target:''}\\nالرسوم: ${money(lastTx.fee)}\\nالإجمالي: ${money(lastTx.total)}\\n${dateTime(lastTx.createdAt)}`;
+ if(navigator.share)navigator.share({title:'إيصال فودافون كاش',text}).catch(()=>{});
+ else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+function printReceipt(){
+ const html=$('receipt').innerHTML, w=window.open('','_blank','width=500,height=700');
+ w.document.write(`<html dir="rtl"><head><title>إيصال</title><style>body{font-family:Tahoma,Arial;padding:20px}.receipt{max-width:420px;margin:auto;border:1px solid #ddd;padding:20px}.amount{font-size:34px;font-weight:900;color:#c62828;text-align:center;margin:15px}.summary-row{display:flex;justify-content:space-between;padding:7px 0}.total{font-weight:900;border-top:1px solid #ddd}</style></head><body>${html}<script>window.print();<\/script></body></html>`);
+ w.document.close();
+}
+function backup(){
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='awlad-madany-vcash-backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+function load(){
+ localLoad();renderAll();syncCloud();
+}
+load();
+</script>
+</body>
+</html>
